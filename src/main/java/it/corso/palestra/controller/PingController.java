@@ -8,18 +8,18 @@ import org.springframework.web.bind.annotation.RestController;
 public class PingController {
 
     private final String nomeApplicazione;
-    private final String nomeBiblioteca;
+    private final String nomePalestra;
 
     public PingController(@Value("${spring.application.name}") String nomeApplicazione,
-                          @Value("${biblioteca.nome:BiblioTech}") String nomeBiblioteca) 
+                          @Value("${palestra.nome:Palestrissima}") String nomePalestra) 
     {
 	    // legge i valori dei campi dai file properties
         this.nomeApplicazione = nomeApplicazione;
-        this.nomeBiblioteca = nomeBiblioteca;
+        this.nomePalestra = nomePalestra;
     }
 
     @GetMapping("/ping")
     public String ping() {
-        return "pong da " + nomeApplicazione + " (" + nomeBiblioteca + ")";
+        return "pong da " + nomeApplicazione + " (" + nomePalestra + ")";
     }
 }
